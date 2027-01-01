@@ -5,12 +5,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hab Productions | Film, Photo & FPV</title>
+  <meta name="description" content="Hab Productions is the independent film, FPV cinematography, and photography portfolio of Griffin Habermehl, based in San Luis Obispo, California.">
+  <link rel="canonical" href="https://hab.productions/">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hab Productions">
+  <meta property="og:title" content="Hab Productions | Film, Photo & FPV">
+  <meta property="og:description" content="Independent film production, FPV cinematography, and photography by Griffin Habermehl in San Luis Obispo, California.">
+  <meta property="og:url" content="https://hab.productions/">
+  <meta property="og:image" content="https://hab.productions/assets/cal-poly-mountain-biking.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hab Productions | Film, Photo & FPV">
+  <meta name="twitter:description" content="Independent film production, FPV cinematography, and photography by Griffin Habermehl in San Luis Obispo, California.">
+  <meta name="twitter:image" content="https://hab.productions/assets/cal-poly-mountain-biking.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E84424'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%23111111'%3EH%3C/text%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Griffin Habermehl",
+    "jobTitle": "Filmmaker and Photographer",
+    "url": "https://hab.productions/",
+    "email": "griffinhabermehl@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Luis Obispo",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "sameAs": ["https://www.instagram.com/griffin_habermehl/"]
+  }
+  </script>
 
   <style>
     :root {
       --black: #111111;
       --cream: #F5F1E8;
       --orange: #E84424;
+      --orange-strong: #D63A1B;
+      --orange-bright: #EE5A30;
+      --orange-ink: #C93A17;
       --gray: #45413A;
     }
 
@@ -46,6 +83,8 @@
     nav { display: flex; gap: 25px; }
 
     nav a {
+      display: inline-block;
+      padding: 10px 2px;
       font-size: 12px;
       font-weight: bold;
     }
@@ -62,7 +101,7 @@
     }
 
     .eyebrow {
-      color: var(--orange);
+      color: var(--orange-bright);
       letter-spacing: 2px;
       font-size: 12px;
       font-weight: bold;
@@ -93,7 +132,7 @@
     .button {
       display: inline-block;
       width: fit-content;
-      background: var(--orange);
+      background: var(--orange-strong);
       color: white;
       padding: 17px 26px;
       margin-top: 25px;
@@ -150,6 +189,8 @@
       height: auto;
       border: 1px solid var(--gray);
     }
+
+    .about .eyebrow { color: var(--orange-ink); }
 
     .about p {
       max-width: 750px;
@@ -242,7 +283,8 @@
       font: inherit; font-size: 14px; cursor: pointer; min-height: 44px;
       padding: 10px 18px; border: 1px solid #777068; color: var(--cream); background: transparent;
     }
-    .gallery-filters button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: white; }
+    .gallery-filters button[aria-pressed="true"] { background: var(--orange-strong); border-color: var(--orange-strong); color: white; }
+    .gallery-count { margin: 0 0 26px; color: #BBB5AD; font-size: 14px; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
     .gallery-item { margin: 0; min-width: 0; }
     .gallery-item[hidden] { display: none; }
@@ -280,13 +322,27 @@
       html { scroll-behavior: auto; }
       .gallery-item img { transition: none; }
     }
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 10;
+      padding: 12px 18px;
+      background: var(--orange-strong);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .skip-link:focus-visible { top: 12px; outline: 2px solid var(--orange-bright); outline-offset: 3px; }
   </style>
 </head>
 
-<body>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header>
-    <a href="#" class="logo">HAB<span>.</span></a>
+    <a href="#top" class="logo" aria-label="Hab Productions — back to top">HAB<span>.</span></a>
     <nav>
       <a href="#work">WORK</a>
       <a href="#gallery">GALLERY</a>
@@ -296,7 +352,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="eyebrow">
         San Luis Obispo, California
@@ -323,7 +379,7 @@
 
       <div class="grid">
         <article class="project">
-          <video controls autoplay muted loop playsinline preload="metadata"
+          <video controls muted loop playsinline preload="metadata"
                  poster="assets/cal-poly-mountain-biking.jpg"
                  aria-labelledby="mountain-biking-title">
             <source src="assets/cal-poly-mountain-biking.mp4" type="video/mp4">
@@ -334,7 +390,7 @@
         </article>
 
         <article class="project">
-          <video controls autoplay muted loop playsinline preload="metadata"
+          <video controls muted loop playsinline preload="metadata"
                  poster="assets/the-pad-slo.jpg"
                  aria-labelledby="pad-title">
             <source src="assets/the-pad-slo.mp4" type="video/mp4">
@@ -659,8 +715,9 @@
   <script>
     const films = document.querySelectorAll('.project video');
     const visibleFilms = new Set();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const playFilm = film => {
-      if (!document.hidden && !document.getElementById('gallery-dialog')?.open) film.play().catch(() => {});
+      if (!reduceMotion.matches && !document.hidden && !document.getElementById('gallery-dialog')?.open) film.play().catch(() => {});
     };
 
     // Muted films can play together; stop them when they leave the screen.

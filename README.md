@@ -12,3 +12,7 @@ Only `index.html`, `.nojekyll`, and `assets/` are needed for hosting. Portfolio 
 The Gallery section includes 13 photographs and five short films, with traditional color and light corrections. Photos use responsive WebP exports and an enlarged viewer; videos use H.264 MP4 with original durations and any source audio. Videos load on demand.
 
 The original SSD media is unchanged. Full-resolution corrected JPEGs are saved locally in `Hab Productions/corrected-media/`. Adjustment settings, source mapping, and before/after review sheets are saved locally in `Hab Productions/review/gallery/`; these local files are not uploaded to the public repository.
+
+## Checks
+
+`python3 tests/smoke.py` verifies that every asset referenced by `index.html` exists, required SEO/social metadata is present, internal anchors resolve, media elements have text alternatives, and the CNAME matches the production domain.
