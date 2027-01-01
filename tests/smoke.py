@@ -26,6 +26,7 @@ class SiteParser(HTMLParser):
         self.refs = []          # (attr, url) for src/href/poster/srcset-candidates
         self.ids = []
         self.imgs_missing_alt = 0
+        self.gallery_thumbnails = []
         self.videos_missing_label = 0
         self.metas = {}
         self.title = None
@@ -35,6 +36,8 @@ class SiteParser(HTMLParser):
         a = dict(attrs)
         if "id" in a:
             self.ids.append(a["id"])
+        if tag == "img" and a.get("src", "").startswith("assets/gallery/"):
+            self.gallery_thumbnails.append(a)
         if tag == "img" and "alt" not in a:
             self.imgs_missing_alt += 1
         if tag == "video" and not (a.get("aria-label") or a.get("aria-labelledby")):
@@ -109,6 +112,13 @@ def main():
         failures.append(f"{parser.imgs_missing_alt} <img> without alt")
     if parser.videos_missing_label:
         failures.append(f"{parser.videos_missing_label} <video> without accessible name")
+
+    # Gallery thumbnails must start loading before visitors scroll to them.
+    if len(parser.gallery_thumbnails) != 13:
+        failures.append("expected all 13 gallery photographs")
+    for thumb in parser.gallery_thumbnails:
+        if thumb.get("loading") != "eager" or not thumb["src"].endswith("-720.webp") or thumb.get("srcset"):
+            failures.append(f"gallery thumbnail not lightweight/eager: {thumb['src']}")
 
     # 5. CNAME matches the production domain.
     cname = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
