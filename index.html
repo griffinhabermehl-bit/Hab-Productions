@@ -322,7 +322,6 @@
       html { scroll-behavior: auto; }
       .gallery-item img { transition: none; }
     }
-  <style>
     .skip-link {
       position: absolute;
       left: 12px;
@@ -353,7 +352,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="eyebrow">
         San Luis Obispo, California
@@ -380,7 +379,7 @@
 
       <div class="grid">
         <article class="project">
-          <video controls autoplay muted loop playsinline preload="metadata"
+          <video controls muted loop playsinline preload="metadata"
                  poster="assets/cal-poly-mountain-biking.jpg"
                  aria-labelledby="mountain-biking-title">
             <source src="assets/cal-poly-mountain-biking.mp4" type="video/mp4">
@@ -391,7 +390,7 @@
         </article>
 
         <article class="project">
-          <video controls autoplay muted loop playsinline preload="metadata"
+          <video controls muted loop playsinline preload="metadata"
                  poster="assets/the-pad-slo.jpg"
                  aria-labelledby="pad-title">
             <source src="assets/the-pad-slo.mp4" type="video/mp4">
